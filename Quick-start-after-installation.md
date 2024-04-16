@@ -1,6 +1,3 @@
-
-**Before starting make sure that you have set up your [docker usergroup correctly](https://docs.docker.com/engine/install/linux-postinstall/)**
-
 After you installed doil the basic system is ready to go. To get an instance of
 ILIAS running you simply need to do following steps:
 
