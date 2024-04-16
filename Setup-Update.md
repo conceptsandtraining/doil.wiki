@@ -73,6 +73,7 @@ cd .. && rm -rf doil
 * **run doil**
 ```bash
 doil
+```
 
 ### Removal-Tips
 
