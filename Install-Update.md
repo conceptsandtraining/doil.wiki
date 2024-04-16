@@ -88,14 +88,16 @@ cd .. && rm -rf doil
 ```bash
 doil
 ```
-### Uninstall **doil**
+### Uninstall doil
 
-There is a script to uninstall **doil** in the doil repo. If you have already deleted
+There is a script to uninstall **doil** in the **doil** repo. If you have already deleted
 the folder easily clone it again from [doil](https://github.com/conceptsandtraining/doil).
 
 Cd into the cloned folder and execute the script.
 
-`sudo ./setup/uninstall.sh`
+```bash
+sudo ./setup/uninstall.sh
+```
 
 The script will ask you if you want to remove **doil** completely from your system or if you
 want to keep your instances, images ...
