@@ -1,3 +1,8 @@
+**Doil** comes with some dependencies that must be fulfilled before installation. Please have a look at the [Dependencies](https://github.com/conceptsandtraining/doil/wiki/Dependencies) page in this wiki.  
+In addition, the installation of **doil** will fail if artifacts from a previously installed **doil** version are still present. To prevent this, the uninstall script can be called before installation. Please have a look at the [Uninstall](https://github.com/conceptsandtraining/doil/wiki/Uninstall) page.
+
+Please follow these steps to install **doil**:  
+
 * **download and unpack the [latest release](https://github.com/conceptsandtraining/doil/releases)**
 ```bash
 mkdir doil | curl -L $(curl -s https://api.github.com/repos/conceptsandtraining/doil/releases/latest | grep tarball_url | cut -d "\"" -f4) | tar xz -C doil --strip-components=1
