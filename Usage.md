@@ -121,6 +121,15 @@ want to add a rotation to this logfile.
 
 ### SaltStack
 
+**doil** uses [SaltStack](https://docs.saltproject.io/en/latest/) to provision and maintain
+the instances. [Docker](https://www.docker.com/) is only used as a light weight
+and widely available VM-like technology to run sufficiently isolated linux
+environments. SaltStack uses an architecture where one master acts as a central
+control server. **doil** runs this master in a dedicated container. The instances
+then are deployed into separate containers as minions that are controlled and
+provisioned by the master. Required folders are mounted in the users filesystem
+via Dockers volumes and can be accessed from the host system.
+
 To be able to dive deeper into the inner workings of **doil** or customize it
 to fit your workflow or requirements, **doil** provides commands to tamper with
 the saltstack in the background. These commands will not be required by ordinary
