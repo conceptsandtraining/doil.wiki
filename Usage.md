@@ -118,3 +118,129 @@ doil -T pack:export -c <instance_name> [-g]
 Most of the commands come with a `--quiet` flag to omit the log messages.
 However, these logs are not lost, they are stored in `/var/log/doil/doil.log` and in `/var/log/doil/salt.log`. You may
 want to add a rotation to this logfile.
+
+### SaltStack
+
+To be able to dive deeper into the inner workings of **doil** or customize it
+to fit your workflow or requirements, **doil** provides commands to tamper with
+the saltstack in the background. These commands will not be required by ordinary
+users, so make sure to understand what you are doing.
+
+* `doil salt:login` logs the user into the main salt server
+* `doil salt:prune` prunes the main salt server
+* `doil salt:start` starts the salt main server
+* `doil salt:stop` stops the salt main server
+* `doil salt:restart` restarts the salt main server
+* `doil salt:states` to list the available states
+
+See `doil salt:<command> --help` for more information
+
+### Proxy Server
+
+To be able to dive deeper into the inner workings of **doil** or customize it
+to fit your workflow or requirements, **doil** provides commands to tamper with
+the proxy in the background. These commands will not be required by ordinary
+users, so make sure to understand what you are doing.
+
+* `doil proxy:login` logs the user into the proxy server
+* `doil proxy:prune` removes the configuration of the proxy server
+* `doil proxy:start` starts the proxy server
+* `doil proxy:stop` stops the proxy server
+* `doil proxy:restart` restarts the proxy server
+* `doil proxy:reload` reloads the configuration
+
+See `doil proxy:<command> --help` for more information
+
+#### Https
+There is the state 'proxy-enable-https' to make the proxy accessible via https.
+This is done by certbot.
+In order for this state to run successfully, it is important that the proxy is already accessible from the Internet and the DNS entries are set.  
+To execute the state you have to log in to the salt master using `doil salt:login`. The following command is then executed there:
+```bash
+ salt 'doil.proxy' state.highstate saltenv=proxy-enable-https pillar='{"email": "<your_email>", "domain": "<your_domain>"}'
+```
+If the state has run successfully, the current status of the proxy still needs to be committed. To do this, leave the
+salt master again with `ctrl-d` and execute the following command:
+```bash
+docker commit doil_proxy doil_proxy:stable
+```
+The state also sets up a cron job that regularly renews the certificates.  
+
+After that please ensure to run `doil apply <instance_name> enable-https` on each doil ILIAS instance,
+so https take effect in ILIAS.
+### Mail Server
+
+The mailserver is available at `http://doil/mails` with following
+login data:
+
+* User: www-data
+* Password: ilias
+
+You can change the password in the **doil** config file `setup/conf/doil.conf`.
+Before installing **doil** change the default password to your password.
+If doil is already installed you can change the password by `doil mail:change-password <password>`.
+Please ensure you also update the password in your actual installed
+**doil** config `/etc/doil/doil.conf`, so you don't have to set the passwort again after a doil update.
+
+
+Every minion sends all E-Mails to this mailserver.
+
+To be able to dive deeper into the inner workings of **doil** or customize it
+to fit your workflow or requirements, **doil** provides commands to tamper with
+the mailserver in the background. These commands will not be required by ordinary
+users, so make sure to understand what you are doing.
+
+* `doil mail:change-password` changes the default password for roundcube
+* `doil mail:login` logs the user into the mail server
+* `doil mail:start` starts the mail server
+* `doil mail:stop` stops the mail server
+* `doil mail:restart` restarts the mail server
+
+### xdedug
+
+**doil** provides two options to enable xdebug for the given instance.  
+
+Option 1: An instance can be created with the '-x' flag, or alternatively 
+in interactive mode you will be asked to install xdebug.  
+On the command line it could look like this:  
+* `doil create -e ilias7 -r ilias -b release_7 -p 7.4 -u -x`
+
+Option 2: You can apply a state to an already existing instance.  
+To activate xdebug use the following command:
+
+* `doil apply <instance_name> enable-xdebug`
+
+Alternatively, you can type `doil apply <instance_name>` and select
+'enable-xdebug' from the list.
+
+You can turn off xdebug again in the same way:
+
+* `doil apply <instance_name> disable-xdebug`
+
+xdebug listens to port 9000 when activated. Now the client has to be set up. 
+Unfortunately, I can only present the configuration of PHP-Storm here as an example.
+But it should work similarly for other editors.
+
+#### Necessary PHP-Storm plugins:
+
+* PHP Docker
+* PHP Remote
+
+#### PHP-Storm settings
+
+* it is best to open the doil instance root directory in PHP-Storm.
+* under Settings->PHP->CLI Interpreter: add a new interpreter (on the 3 dots and then in the pop-up on +)
+* select "From Docker, Vagrant..." and then select "Docker Compose".
+* if you already have the doil instance root open in PHP-Storm, it automatically selects the docker-compose.yml
+* select the doil instance name under Service (e.g. ilias7) and click "OK".
+* click on the reload icon under General PHP executable and the warnings should disappear. Then click 'OK' to close the pop-ups.
+* click "Apply" and "OK"
+* set a breakpoint somewhere that should be reached
+* click on the "Listen for PHP Debug Connections" in the upper right corner
+
+#### Browser settings
+
+* install 'Xdebug helper' as a browser extension
+* activate the little bug in the address bar
+
+Now, reload the ILIAS page to debug. PHP-Storm should inform you about an incomming debug connection.
