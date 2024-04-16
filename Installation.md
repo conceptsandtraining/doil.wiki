@@ -10,7 +10,7 @@ mkdir doil | curl -L $(curl -s https://api.github.com/repos/conceptsandtraining/
 * **adjust the settings in `doil/setup/conf/doil.conf` to your needs**
   - host - set this if to your hostname if you use doil on a remote host
   - mail_password - change this for a more secure password
-  - global_instances_path - **doil** will install all global instances to this path
+  - global_instances_path - **doil** will install all global instances to this path. Attention, paths with 'home' are not allowed here.
 ```bash
 nano doil/setup/conf/doil.conf
 ```
