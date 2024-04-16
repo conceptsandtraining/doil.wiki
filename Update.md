@@ -1,7 +1,6 @@
 If you use a **doil** version older than 20221110, we recommend completely removing an already installed
-**doil** from the system. This includes already installed instances. After that, you can proceed to the
+**doil** from the system. This includes already installed instances. Please have a look at [Removal-Tips](https://github.com/conceptsandtraining/doil/wiki/Removal-Tips) in this wiki. After that, you can proceed to the
 Installation section.
-
 
 Otherwise, use the update script.
 
