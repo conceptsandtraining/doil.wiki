@@ -1,9 +1,23 @@
-1. download and unpack the [latest release](https://github.com/conceptsandtraining/doil/releases)
-1. cd into the unpacked directory
-1. if you run doil on a remote host ensure to change the host name in `setup/conf/doil.conf` to your host name
-1. adjust your mail password in `setup/conf/doil.conf`
-1. if you run global instances make sure to adjust 'global_instances_path' in `setup/conf/doil.conf` to specify
-   where to place them, default is '/srv/instances'. Attention, paths with 'home' are not allowed here.
-1. execute `sudo ./setup/install.sh` in order to install **doil**
-1. you can remove the downloaded folder afterwards
-1. check `doil help` for available commands and further instructions
+* **download and unpack the [latest release](https://github.com/conceptsandtraining/doil/releases)**
+```bash
+mkdir doil | curl -L $(curl -s https://api.github.com/repos/conceptsandtraining/doil/releases/latest | grep tarball_url | cut -d "\"" -f4) | tar xz -C doil --strip-components=1
+```
+* **adjust the settings in `doil/setup/conf/doil.conf` to your needs**
+  - host - set this if to your hostname if you use doil on a remote host
+  - mail_password - change this for a more secure password
+  - global_instances_path - **doil** will install all global instances to this path
+```bash
+nano doil/setup/conf/doil.conf
+```
+* **install doil**
+```bash
+cd doil && sudo ./setup/install.sh
+```
+* **remove repo**
+```bash
+cd .. && rm -rf doil
+```
+* **run doil**
+```bash
+doil
+```
