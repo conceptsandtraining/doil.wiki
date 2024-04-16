@@ -4,10 +4,25 @@ Installation section.
 
 Otherwise, use the update script.
 
-1. checkout the newest master branch or copy and extract the zip
-2. cd into the unpacked directory
-3. if you run global instances make sure to adjust 'global_instances_path' in `setup/conf/doil.conf` to specify 
-where to place them, default is '/srv/instances'. Attention, paths with 'home' are not allowed here. The update
-will move all global instances to the set path.
-4. execute sudo ./setup/update.sh in order to update **doil**
-5. you can remove the downloaded folder afterward
+* **download and unpack the [latest release](https://github.com/conceptsandtraining/doil/releases)**
+```bash
+mkdir doil | curl -L $(curl -s https://api.github.com/repos/conceptsandtraining/doil/releases/latest | grep tarball_url | cut -d "\"" -f4) | tar xz -C doil --strip-components=1
+```
+* **adjust the settings in `doil/setup/conf/doil.conf` to your needs**
+  - host - set this if to your hostname if you use doil on a remote host
+  - mail_password - change this for a more secure password
+  - global_instances_path - **doil** will install all global instances to this path
+```bash
+nano doil/setup/conf/doil.conf
+```
+* **update doil**
+```bash
+cd doil && sudo ./setup/update.sh
+```
+* **remove repo**
+```bash
+cd .. && rm -rf doil
+```
+* **run doil**
+```bash
+doil
