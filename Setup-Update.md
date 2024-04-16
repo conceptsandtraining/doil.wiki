@@ -42,6 +42,20 @@ mkdir doil | curl -L $(curl -s https://api.github.com/repos/conceptsandtraining/
   - mail_password - change this for a more secure password
   - global_instances_path - **doil** will install all global instances to this path. Attention, paths with 'home' are not allowed here.
 ```bash
+nano doil/setup/conf/doil.conf
+```
+* **install doil**
+```bash
+cd doil && sudo ./setup/install.sh
+```
+* **remove repo**
+```bash
+cd .. && rm -rf doil
+```
+* **run doil**
+```bash
+doil
+```
 
 ### Update
 
