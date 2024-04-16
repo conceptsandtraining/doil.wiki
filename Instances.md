@@ -17,3 +17,5 @@ The following commands are available:
 * `doil csp <instance_name> -r <csp_rules>` add csp rules for one instance or for all instances with the -a flag
 
 See `doil instances:<command> --help` for more information
+
+### Test
