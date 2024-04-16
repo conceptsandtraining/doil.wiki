@@ -113,3 +113,8 @@ The complete call then looks like this:
 ```bash
 doil -T pack:export -c <instance_name> [-g]
 ```
+### Quietmode and Logs
+
+Most of the commands come with a `--quiet` flag to omit the log messages.
+However, these logs are not lost, they are stored in `/var/log/doil/doil.log` and in `/var/log/doil/salt.log`. You may
+want to add a rotation to this logfile.
