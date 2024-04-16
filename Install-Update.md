@@ -29,7 +29,7 @@ The easiest way to fulfill the dependencies is Ubuntu 22.01, but it should also 
 ### Installation
 
 **Doil** comes with some dependencies that must be fulfilled before installation. Please have a look at the [Dependencies](https://github.com/conceptsandtraining/doil/wiki/Install-Update#dependencies) section on this page.  
-In addition, the installation of **doil** will fail if artifacts from a previously installed **doil** version are still present. To prevent this, the uninstall script can be called before installation. Please have a look at the [Uninstall](https://github.com/conceptsandtraining/doil/wiki/Install-Update#Uninstall) section on this page.
+In addition, the installation of **doil** will fail if artifacts from a previously installed **doil** version are still present. To prevent this, the uninstall script can be called before installation. Please have a look at the [Uninstall](https://github.com/conceptsandtraining/doil/wiki/Install-Update##uninstall-doil) section on this page.
 
 Please follow these steps to install **doil**:  
 
