@@ -228,9 +228,20 @@ If you use keycloak, the salt state enable-saml must be called for existing ILIA
 This is done using the 'doil apply <instance_name>' command.  
 Newly created instances check whether keycloak is enabled and set up the instance directly.
 
-The corresponding users must be created in Keycloak and ILIAS.
-In ILIAS it is important that the 'External Account' field in the user administration receives
-the same email that is also set in Keycloak.
+#### Create a user in Keycloak
+* select tab 'users' from left menu
+* click 'Add user'
+* enter a Username
+* enter an Email
+* click 'Create'
+
+#### Cretae a user in ILIAS
+* select tab 'Administration' from left menu
+* select 'Users and Roles'
+* select 'User Management'
+* click 'Add User'
+* fill in the required fields (username must be the same as in keycloak)
+* set 'External Account' to the same email as in keycloak
 
 To be able to dive deeper into the inner workings of **doil** or customize it
 to fit your workflow or requirements, **doil** provides commands to tamper with
