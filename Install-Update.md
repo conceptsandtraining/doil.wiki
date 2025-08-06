@@ -114,3 +114,65 @@ want to keep your instances, images ...
 * `docker network prune` removes all networks without dependencies
 * `sudo rm -rf /etc/doil /usr/local/lib/doil /usr/local/share/doil /usr/local/bin/doil ~/.doil /var/log/doil`
 * remove the instances folders or if you placed all instances in one folder remove the whole folder
+
+### Config
+
+You can find the Doil Config here /etc/doil/doil.conf.
+Currently, changes to doil.conf are only taken into account when an update is applied.
+
+* host
+  * type: string
+  * default: doil
+  * explanation: Name under which the server will be accessible, i.e http://doil.
+* allowed_hosts
+  * type: bool/array
+  * default: false
+  * explanation: A list of valid hosts which is used to validate the `HTTP_HOST` header of incoming web requests. If the host header does not match any of the allowed hosts, the request is rejected. I.e. ["192.168.22.11", "192.168.33.11"]
+* https_proxy
+  * type: bool
+  * default: false
+  * explanation
+* mail_password
+  * type: string
+  * default: ilias
+  * explanation
+* global_instances_path
+  * type: string
+  * default: /srv/instances
+  * explanation
+* enable_keycloak
+  * type: bool
+  * default: false
+  * explanation
+* keycloak_hostname
+  * type: string
+  * default: http://doil/keycloak
+  * explanation
+* keycloak_new_admin_password
+  * type: string
+  * default: admin
+  * explanation
+* keycloak_old_admin_password
+  * type: string
+  * default: admin
+  * explanation
+* keycloak_db_username
+  * type: string
+  * default: admin
+  * explanation
+* keycloak_db_password
+  * type: string
+  * default: admin
+  * explanation
+* update_token
+  * type: bool/string
+  * deafult: false
+  * explanation
+* git_private_ssh_key_path
+  * type: bool/string
+  * default: false
+  * explanation
+* git_public_ssh_key_path
+  * type: bool/string
+  * default: false
+  * explanation
