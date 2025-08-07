@@ -131,48 +131,49 @@ Currently, changes to doil.conf are only taken into account when an update is ap
 * https_proxy
   * type: bool
   * default: false
-  * explanation
+  * explanation: If 'true' the Doil instances are only accessible with https.
 * mail_password
   * type: string
   * default: ilias
-  * explanation
+  * explanation: Sets the password for the Doil Roundcube instance.
 * global_instances_path
   * type: string
   * default: /srv/instances
-  * explanation
+  * explanation: Doil instances created with the -g (--global) flag will end up in this directory.
 * enable_keycloak
   * type: bool
   * default: false
-  * explanation
+  * explanation: If 'true' the Doil-Keycloak instance is created and/or activated.
 * keycloak_hostname
   * type: string
   * default: http://doil/keycloak
-  * explanation
+  * explanation: The complete URL to the Doil Keycloak instance.
 * keycloak_new_admin_password
   * type: string
   * default: admin
-  * explanation
-* keycloak_old_admin_password
+  * explanation: Password for the Doil Keycloak instance. On initial installation, it must be the same as 'keycloak_old_admin_password'.
+* keycloak_old_admin_password. In case of an update, a new password can optionally be assigned here.
   * type: string
   * default: admin
-  * explanation
+  * explanation: Password for the Doil Keycloak instance. On initial installation, it must be the same as 'keycloak_new_admin_password'.
+When updating, the current password must always be entered here.
 * keycloak_db_username
   * type: string
   * default: admin
-  * explanation
+  * explanation: Username for the Keycloak database.
 * keycloak_db_password
   * type: string
   * default: admin
-  * explanation
+  * explanation: Password for the Keycloak database.
 * update_token
   * type: bool/string
   * deafult: false
-  * explanation
+  * explanation: This option is only available to CaT internal users. Automatic updates are enabled once a token is specified. External users should always leave this option set to 'false'.
 * git_private_ssh_key_path
   * type: bool/string
   * default: false
-  * explanation
+  * explanation: Absolute path to a file containing a private SSH key that has access to private Git repositories used in Doil.
 * git_public_ssh_key_path
   * type: bool/string
   * default: false
-  * explanation
+  * explanation: Absolute path to a file containing the corresponding public SSH key to 'git_private_ssh_key_path'.
