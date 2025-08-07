@@ -174,8 +174,10 @@ When updating, the current password must always be entered here.
   * initial: false
   * explanation: Absolute path to a file containing a private SSH key that has access to private Git repositories used in Doil.
   * attention: The SSH keys must be specified. If you don't already have an SSH key for Github, you can create one using these [instructions](https://docs.github.com/de/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+  * example: git_private_ssh_key_path=/home/foobar/.ssh/id_rsa
 * git_public_ssh_key_path
   * type: bool/string
   * initial: false
   * explanation: Absolute path to a file containing the corresponding public SSH key to 'git_private_ssh_key_path'.
   * attention: The SSH keys must be specified. If you don't already have an SSH key for Github, you can create one using these [instructions](https://docs.github.com/de/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+  * example: git_private_ssh_key_path=/home/foobar/.ssh/id_rsa.pub
