@@ -171,9 +171,11 @@ When updating, the current password must always be entered here.
   * explanation: This option is only available to CaT internal users. Automatic updates are enabled once a token is specified. External users should always leave this option set to 'false'.
 * git_private_ssh_key_path
   * type: bool/string
-  * default: false
+  * initial: false
   * explanation: Absolute path to a file containing a private SSH key that has access to private Git repositories used in Doil.
+  * attention: The SSH keys must be specified. If you don't already have an SSH key for Github, you can create one using these [instructions](https://docs.github.com/de/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
 * git_public_ssh_key_path
   * type: bool/string
-  * default: false
+  * initial: false
   * explanation: Absolute path to a file containing the corresponding public SSH key to 'git_private_ssh_key_path'.
+  * attention: The SSH keys must be specified. If you don't already have an SSH key for Github, you can create one using these [instructions](https://docs.github.com/de/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
